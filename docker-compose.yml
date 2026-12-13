@@ -1,0 +1,16 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "5151:5151"
+    environment:
+      - NODE_ENV=production
+      - PORT=5151
+    env_file:
+      - .env
+    # Uncomment below if you need persistent uploads across redeploys
+    # volumes:
+    #   - ./uploads:/app/uploads
